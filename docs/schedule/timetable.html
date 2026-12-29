@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>주간 시간표</title>
+    <style>
+      :root {
+        --canvas: #f4f7fb;
+        --canvas-subtle: #ffffff;
+        --canvas-inset: #edf2f8;
+        --fg: #172033;
+        --fg-muted: #526077;
+        --fg-subtle: #70809a;
+        --border: #cfd8e6;
+        --border-muted: #e4eaf2;
+        --accent: #275ec8;
+        --accent-muted: #dce8ff;
+        --font-sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      body {
+        display: grid;
+        place-items: center;
+        background: var(--canvas);
+        color: var(--fg);
+        font-family: var(--font-sans);
+      }
+
+      .capture-stage {
+        width: 412px;
+        height: 914px;
+        overflow: hidden;
+      }
+
+      .capture-root {
+        width: 412px;
+        height: 914px;
+        overflow: hidden;
+        padding: 20px 12px 16px;
+        background: var(--canvas-subtle);
+        transform: scale(var(--capture-scale, 1));
+        transform-origin: top left;
+      }
+
+      .timetable { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--border); }
+      .timetable caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .timetable th, .timetable td { border: 1px solid var(--border); text-align: center; vertical-align: middle; }
+      .timetable thead { height: 35px; background: var(--canvas-inset); }
+      .timetable thead th { font-size: 12px; font-weight: 700; }
+      .timetable .period-heading { width: 69px; font-size: 10px; }
+      .timetable tbody tr { height: 64px; }
+      .timetable tbody th { width: 69px; background: #fafcff; color: var(--fg-muted); font-size: 10px; font-weight: 600; }
+      .timetable tbody th span, .timetable time { display: block; }
+      .timetable time { margin-top: 2px; color: var(--fg-subtle); font-size: 8px; font-weight: 400; }
+
+      .lecture { padding: 3px 1px; color: var(--fg); word-break: keep-all; }
+      .lecture strong, .lecture span, .lecture small { display: block; }
+      .lecture strong { font-size: 10px; line-height: 1.18; letter-spacing: -.06em; }
+      .lecture span { margin-top: 3px; color: var(--fg-muted); font-size: 8px; line-height: 1.2; }
+      .lecture small { margin-top: 2px; color: var(--fg-subtle); font-size: 8px; line-height: 1.15; }
+      .lecture-network { background: #e3efff; }
+      .lecture-web { background: #e5f5ee; }
+      .lecture-data { background: #f2eaff; }
+      .lecture-society { background: #fff1df; }
+      .lecture-capstone { background: #eaf1ff; }
+      .lecture-economy { background: #fff5c9; }
+      .lecture-history { background: #fce7ef; }
+      .lecture-online { background: #edf0f5; }
+
+    </style>
+  </head>
+  <body>
+    <div class="capture-stage">
+      <main class="capture-root" aria-label="주간 시간표">
+      <table class="timetable">
+        <caption>월요일부터 금요일까지의 대면 및 ZOOM 강의 시간표</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="period-heading">교시 · 시간</th>
+            <th scope="col">월</th>
+            <th scope="col">화</th>
+            <th scope="col">수</th>
+            <th scope="col">목</th>
+            <th scope="col">금</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span>1교시</span><time>09:30~10:20</time></th>
+            <td></td><td></td><td></td><td></td>
+            <td rowspan="3" class="lecture lecture-online" title="로봇명사회의만남">
+              <strong>로봇명사회<br />의 만남</strong><small>10:00~12:00</small><span>정명진 교수</span><small>ZOOM 강의</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><span>2교시</span><time>10:30~11:20</time></th>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>3교시</span><time>11:30~12:20</time></th>
+            <td></td>
+            <td rowspan="2" class="lecture lecture-network" title="컴퓨터네트워크">
+              <strong>컴퓨터<br />네트워크</strong><span>정의훈 교수</span><small>E동 421호</small>
+            </td>
+            <td></td>
+            <td class="lecture lecture-network" title="컴퓨터네트워크">
+              <strong>컴퓨터<br />네트워크</strong><span>정의훈 교수</span><small>E동 421호</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><span>4교시</span><time>12:30~13:20</time></th>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>5교시</span><time>13:30~14:20</time></th>
+            <td></td>
+            <td rowspan="2" class="lecture lecture-web" title="웹서비스프로그래밍">
+              <strong>웹서비스<br />프로그래밍</strong><span>허훈식 교수</span><small>E동 517호</small>
+            </td>
+            <td></td>
+            <td rowspan="2" class="lecture lecture-web" title="웹서비스프로그래밍">
+              <strong>웹서비스<br />프로그래밍</strong><span>허훈식 교수</span><small>E동 517호</small>
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>6교시</span><time>14:30~15:20</time></th>
+            <td></td><td></td><td rowspan="3" class="lecture lecture-society" title="인간과현대사회">
+              <strong>현대사회</strong><span>박한경 교수</span><small>산학융합관<br />411호</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><span>7교시</span><time>15:30~16:20</time></th>
+            <td></td><td></td>
+            <td rowspan="2" class="lecture lecture-data" title="자료구조">
+              <strong>자료구조</strong><span>전광일 교수</span><small>E동 318호</small>
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>8교시</span><time>16:30~17:20</time></th>
+            <td rowspan="2" class="lecture lecture-data" title="자료구조">
+              <strong>자료구조</strong><span>전광일 교수</span><small>E동 318호</small>
+            </td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>9교시</span><time>17:25~18:15</time></th>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>10교시</span><time>18:15~19:05</time></th>
+            <td class="lecture lecture-capstone" title="종합설계기획">
+              <strong>종설기</strong><span>박정민 교수</span><small>교수연구실</small>
+            </td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>11교시</span><time>19:05~19:55</time></th>
+            <td rowspan="3" class="lecture lecture-economy" title="현실경제의이해">
+              <strong>현실경제</strong><span>안일환 교수</span><small>C동 219호</small>
+            </td>
+            <td></td><td></td>
+            <td rowspan="3" class="lecture lecture-history" title="서양문명과역사">
+              <strong>서양문명</strong><span>기계형 교수</span><small>산학융합관<br />411호</small>
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>12교시</span><time>20:00~20:50</time></th>
+            <td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <th scope="row"><span>13교시</span><time>20:50~21:40</time></th>
+            <td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+      </main>
+    </div>
+    <script>
+      (() => {
+        const DESIGN_WIDTH = 412;
+        const DESIGN_HEIGHT = 914;
+        const stage = document.querySelector('.capture-stage');
+
+        const fitTimetable = () => {
+          const viewport = window.visualViewport;
+          const availableWidth = viewport ? viewport.width : window.innerWidth;
+          const availableHeight = viewport ? viewport.height : window.innerHeight;
+          const scale = Math.min(1, availableWidth / DESIGN_WIDTH, availableHeight / DESIGN_HEIGHT);
+
+          stage.style.setProperty('--capture-scale', scale);
+          stage.style.width = `${DESIGN_WIDTH * scale}px`;
+          stage.style.height = `${DESIGN_HEIGHT * scale}px`;
+        };
+
+        window.addEventListener('resize', fitTimetable);
+        window.visualViewport?.addEventListener('resize', fitTimetable);
+        fitTimetable();
+      })();
+    </script>
+  </body>
+</html>
